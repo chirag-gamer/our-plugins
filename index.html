@@ -239,7 +239,7 @@
     <section class="card" aria-labelledby="active-duels-title">
       <div class="card-top">
         <h2 id="active-duels-title" class="plugin-title">Active Duels</h2>
-        <span class="badge">v1.0.0 • Verified on GitHub</span>
+        <span id="version-badge" class="badge">v1.2.0 • Verified on GitHub</span>
       </div>
       <p>
         Download the latest release directly from GitHub, inspect the open source code,
@@ -247,7 +247,7 @@
       </p>
 
       <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/chiragwastaken/active-duels/releases/download/v1.0.0/ActiveDuels-1.0.0.jar">
+        <a id="download-btn" class="btn btn-primary" href="https://github.com/chiragwastaken/active-duels/releases/download/v1.2.0/ActiveDuels-1.2.0.jar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="7 10 12 15 17 10"/>
@@ -263,7 +263,7 @@
           Source Code
         </a>
 
-        <a class="btn btn-secondary" href="https://github.com/chiragwastaken/active-duels/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">
+        <a id="release-btn" class="btn btn-secondary" href="https://github.com/chiragwastaken/active-duels/releases/latest" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
             <polyline points="15 3 21 3 21 9"/>
@@ -285,5 +285,27 @@
       Follow <a href="https://www.instagram.com/mcdeveloper.dev/" target="_blank" rel="noopener noreferrer">@mcdeveloper.dev</a> on Instagram for updates.
     </footer>
   </main>
+
+  <script>
+    fetch("https://api.github.com/repos/chiragwastaken/active-duels/releases/latest")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data) return;
+        const badge = document.getElementById("version-badge");
+        const downloadBtn = document.getElementById("download-btn");
+        const releaseBtn = document.getElementById("release-btn");
+        if (badge && data.tag_name) {
+          badge.textContent = `${data.tag_name} • Verified on GitHub`;
+        }
+        if (releaseBtn && data.html_url) {
+          releaseBtn.href = data.html_url;
+        }
+        const jar = (data.assets || []).find((a) => a.name && a.name.endsWith(".jar"));
+        if (downloadBtn && jar && jar.browser_download_url) {
+          downloadBtn.href = jar.browser_download_url;
+        }
+      })
+      .catch(() => {});
+  </script>
 </body>
 </html>
